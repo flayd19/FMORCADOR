@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FM Orçamentos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header fixo superior -->
+    <div class="fixed-header">
+        <div class="header-content">
+            <img src="logo.aços.fm.jpeg" alt="AÇOSFM Logo" class="logo" id="header-logo" width="180" height="60">
+        </div>
+    </div>
+    
+    <div class="app-container">
+        <!-- Página Inicial -->
+        <div id="home-page" class="page active">
+            <main class="main-content">
+                <div class="recent-budgets">
+                    <h3>Orçamentos Recentes</h3>
+                    <div id="recent-list" class="recent-list">
+                        <p class="no-budgets">Nenhum orçamento criado ainda</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Página de Cadastro do Cliente -->
+        <div id="client-page" class="page">
+            <header class="header">
+                <button id="btn-back-home" class="btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1>Cadastro do Cliente</h1>
+            </header>
+            
+            <main class="main-content">
+                <form id="client-form" class="form-container">
+                    <div class="form-group">
+                        <label for="client-name">
+                            <i class="fas fa-user"></i>
+                            Nome do Cliente
+                        </label>
+                        <input type="text" id="client-name" name="name" required placeholder="Digite o nome completo">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="client-phone">
+                            <i class="fas fa-phone"></i>
+                            Telefone
+                        </label>
+                        <input type="tel" id="client-phone" name="phone" required placeholder="(00) 00000-0000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="client-street">
+                            <i class="fas fa-road"></i>
+                            Rua/Avenida
+                        </label>
+                        <input type="text" id="client-street" name="street" required placeholder="Digite o nome da rua">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="client-number">
+                            <i class="fas fa-hashtag"></i>
+                            Número
+                        </label>
+                        <input type="text" id="client-number" name="number" required placeholder="Número da residência">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="client-reference">
+                            <i class="fas fa-map-pin"></i>
+                            Referência
+                        </label>
+                        <input type="text" id="client-reference" name="reference" placeholder="Ponto de referência (opcional)">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="client-neighborhood">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Bairro
+                        </label>
+                        <input type="text" id="client-neighborhood" name="neighborhood" required placeholder="Digite o nome do bairro">
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-save"></i>
+                        Salvar Cliente
+                    </button>
+                </form>
+            </main>
+        </div>
+
+        <!-- Página de Itens do Orçamento -->
+        <div id="items-page" class="page">
+            <header class="header">
+                <button id="btn-back-client" class="btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1>Itens do Orçamento</h1>
+            </header>
+            
+            <main class="main-content">
+                <div class="client-info">
+                    <h3>Cliente: <span id="display-client-name"></span></h3>
+                </div>
+                
+                <form id="item-form" class="form-container">
+                    <div class="form-group">
+                        <label for="item-mt">
+                            <i class="fas fa-ruler"></i>
+                            Metragem (MT)
+                        </label>
+                        <input type="number" id="item-mt" name="mt" required placeholder="0.00" step="0.01" min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="item-type">
+                            <i class="fas fa-cogs"></i>
+                            Tipo de Peça
+                        </label>
+                        <select id="item-type" name="type" required>
+                            <option value="">Selecione o tipo</option>
+                            <option value="rufo">Rufo</option>
+                            <option value="rufo-recorte">Rufo de Recorte</option>
+                            <option value="pingadeira-2-lados">Pingadeira 2 Lados</option>
+                            <option value="pingadeira-1-lado">Pingadeira 1 Lado</option>
+                            <option value="capa">Capa</option>
+                            <option value="calha-coxo">Calha Coxo</option>
+                            <option value="calha-beiral">Calha de Beiral</option>
+                            <option value="condutor">Condutor</option>
+                            <option value="comunheira">Comunheira</option>
+                            <option value="contra-rufo">Contra Rufo</option>
+                            <option value="gravata">Gravata</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="larguraChapa">
+                            <i class="fas fa-arrows-alt-h"></i>
+                            Largura da Chapa (CM)
+                        </label>
+                        <select id="larguraChapa" name="width" required>
+                            <option value="">Selecione a largura</option>
+                        </select>
+                    </div>
+                    
+                    <div class="calculation-display">
+                        <div class="calc-item">
+                            <span>Metragem:</span>
+                            <span id="calc-mt">0.00 MT</span>
+                        </div>
+                        <div class="calc-item">
+                            <span>Preço por MT:</span>
+                            <span id="calc-price">R$ 0,00</span>
+                        </div>
+                        <div class="calc-item total">
+                            <span>Total:</span>
+                            <span id="calc-total">R$ 0,00</span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Adicionar Item
+                    </button>
+                </form>
+                
+                <div class="items-list">
+                    <h3>Itens Adicionados</h3>
+                    <div id="added-items" class="added-items">
+                        <p class="no-items">Nenhum item adicionado ainda</p>
+                    </div>
+                    
+                    <div class="budget-total">
+                        <h3>Total do Orçamento: <span id="budget-total">R$ 0,00</span></h3>
+                    </div>
+                    
+                    <button id="btn-finish-budget" class="btn-success" disabled>
+                        <i class="fas fa-check"></i>
+                        Finalizar Orçamento
+                    </button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Página de Orçamento Finalizado -->
+        <div id="final-page" class="page">
+            <header class="header">
+                <h1>Orçamento Finalizado</h1>
+            </header>
+            
+            <main class="main-content">
+                <div class="budget-summary">
+                    <div class="client-summary">
+                        <h3>Cliente</h3>
+                        <p><strong>Nome:</strong> <span id="final-client-name"></span></p>
+                        <p><strong>Telefone:</strong> <span id="final-client-phone"></span></p>
+                        <p><strong>Endereço:</strong> <span id="final-client-address"></span></p>
+                    </div>
+                    
+                    <div class="items-summary">
+                        <h3>Itens</h3>
+                        <div id="final-items-list"></div>
+                    </div>
+                    
+                    <div class="total-summary">
+                        <h2>Total Geral: <span id="final-total">R$ 0,00</span></h2>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="btn-new-budget" class="btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Novo Orçamento
+                    </button>
+                    <button id="btn-save-budget" class="btn-secondary">
+                        <i class="fas fa-save"></i>
+                        Salvar Orçamento
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- HUD Inferior -->
+    <div class="bottom-hud">
+        <div class="hud-tab" id="tab-recent" data-tab="recent">
+            <i class="fas fa-history"></i>
+            <span>Recentes</span>
+        </div>
+        <div class="hud-tab active" id="tab-create" data-tab="create">
+            <i class="fas fa-plus-circle"></i>
+            <span>Criar</span>
+        </div>
+        <div class="hud-tab" id="tab-tables" data-tab="tables">
+            <i class="fas fa-table"></i>
+            <span>Tabelas</span>
+        </div>
+    </div>
+    
+    <script src="script.js?v=18"></script>
+</body>
+</html>

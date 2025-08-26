@@ -1,0 +1,333 @@
+# =====================================================
+# GITIGNORE - FM ORÇAMENTOS
+# =====================================================
+
+# =====================================================
+# VARIÁVEIS DE AMBIENTE E CREDENCIAIS
+# =====================================================
+
+# Arquivo de variáveis de ambiente (NUNCA commitar!)
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# Chaves e credenciais
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Configurações locais
+config.local.js
+config.local.json
+
+# =====================================================
+# NODE.JS E NPM
+# =====================================================
+
+# Dependências
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Arquivos de lock (manter apenas um tipo)
+# package-lock.json
+# yarn.lock
+
+# Cache do npm
+.npm
+.yarn-cache
+.yarn-integrity
+
+# Diretório de saída
+dist/
+build/
+out/
+
+# =====================================================
+# LOGS E DEBUG
+# =====================================================
+
+# Logs gerais
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Logs de runtime
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage de testes
+coverage/
+*.lcov
+.nyc_output
+
+# =====================================================
+# EDITORES E IDEs
+# =====================================================
+
+# Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+
+# =====================================================
+# SISTEMA OPERACIONAL
+# =====================================================
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# =====================================================
+# ARQUIVOS TEMPORÁRIOS
+# =====================================================
+
+# Arquivos temporários
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+
+# Cache
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+.vuepress/dist
+
+# =====================================================
+# BANCO DE DADOS
+# =====================================================
+
+# SQLite
+*.sqlite
+*.sqlite3
+*.db
+*.db3
+
+# Dumps de banco
+*.sql.gz
+*.dump
+
+# =====================================================
+# UPLOADS E MÍDIA
+# =====================================================
+
+# Uploads de usuários
+uploads/
+user-uploads/
+static/uploads/
+public/uploads/
+
+# Arquivos grandes
+*.zip
+*.rar
+*.7z
+*.tar.gz
+*.tgz
+
+# Imagens grandes (manter apenas otimizadas)
+# *.jpg
+# *.jpeg
+# *.png
+# *.gif
+# *.bmp
+# *.tiff
+
+# =====================================================
+# DOCUMENTAÇÃO GERADA
+# =====================================================
+
+# Documentação auto-gerada
+docs/generated/
+api-docs/
+jsdoc/
+
+# =====================================================
+# TESTES
+# =====================================================
+
+# Resultados de testes
+test-results/
+coverage/
+.nyc_output/
+junit.xml
+
+# Arquivos de teste temporários
+*.test.tmp
+*.spec.tmp
+
+# =====================================================
+# DEPLOYMENT E CI/CD
+# =====================================================
+
+# Vercel
+.vercel
+
+# Netlify
+.netlify/
+
+# Heroku
+.heroku/
+
+# Docker
+.dockerignore
+Dockerfile.local
+docker-compose.override.yml
+
+# Kubernetes
+*.kubeconfig
+
+# =====================================================
+# SUPABASE ESPECÍFICO
+# =====================================================
+
+# Configurações locais do Supabase
+supabase/.env
+supabase/config.local.js
+
+# Migrations locais (se usando Supabase CLI)
+supabase/migrations/*.sql.bak
+supabase/seed.sql.bak
+
+# =====================================================
+# PROJETO ESPECÍFICO
+# =====================================================
+
+# Backups de orçamentos
+backups/
+*.backup.json
+
+# Relatórios exportados
+reports/
+exports/
+*.pdf.tmp
+*.xlsx.tmp
+
+# Configurações de desenvolvimento
+dev-config.js
+local-settings.json
+
+# =====================================================
+# SEGURANÇA
+# =====================================================
+
+# Nunca commitar estes arquivos!
+secrets/
+credentials/
+keys/
+certs/
+
+# Tokens e chaves de API
+.api-keys
+.tokens
+*.token
+
+# Certificados SSL
+*.crt
+*.cert
+*.ca-bundle
+
+# =====================================================
+# PERFORMANCE E OTIMIZAÇÃO
+# =====================================================
+
+# Arquivos de profiling
+*.prof
+*.trace
+
+# Benchmarks
+benchmark-results/
+
+# =====================================================
+# COMENTÁRIOS IMPORTANTES
+# =====================================================
+
+# LEMBRE-SE:
+# 1. NUNCA commite credenciais ou chaves de API
+# 2. Use .env.example para documentar variáveis necessárias
+# 3. Mantenha backups seguros fora do repositório
+# 4. Revise este arquivo periodicamente
+# 5. Adicione padrões específicos conforme necessário
+
+# Para verificar o que será commitado:
+# git status
+# git diff --cached
+
+# Para limpar arquivos já trackeados:
+# git rm --cached arquivo-sensivel
+# git commit -m "Remove arquivo sensível"
+
+# =====================================================
+# FIM DO GITIGNORE
+# =====================================================

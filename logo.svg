@@ -1,0 +1,31 @@
+<svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fundo do logo -->
+  <rect width="120" height="40" rx="8" fill="#000000" stroke="#FFD700" stroke-width="2"/>
+  
+  <!-- Texto FM -->
+  <text x="15" y="28" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#FFD700">FM</text>
+  
+  <!-- Ícone de calculadora -->
+  <rect x="45" y="8" width="24" height="24" rx="3" fill="#FFD700" stroke="#000000" stroke-width="1"/>
+  <rect x="48" y="11" width="3" height="3" rx="1" fill="#000000"/>
+  <rect x="52" y="11" width="3" height="3" rx="1" fill="#000000"/>
+  <rect x="56" y="11" width="3" height="3" rx="1" fill="#000000"/>
+  <rect x="60" y="11" width="3" height="3" rx="1" fill="#000000"/>
+  <rect x="48" y="15" width="3" height="3" rx="1" fill="#000000"/>
+  <rect x="52" y="15" width="3" height="3" rx="1" fill="#000000"/>
+  <rect x="56" y="15" width="3" height="3" rx="1" fill="#000000"/>
+  <rect x="60" y="15" width="3" height="3" rx="1" fill="#000000"/>
+  <rect x="48" y="19" width="3" height="3" rx="1" fill="#000000"/>
+  <rect x="52" y="19" width="3" height="3" rx="1" fill="#000000"/>
+  <rect x="56" y="19" width="3" height="3" rx="1" fill="#000000"/>
+  <rect x="60" y="19" width="3" height="3" rx="1" fill="#000000"/>
+  <rect x="48" y="23" width="3" height="3" rx="1" fill="#000000"/>
+  <rect x="52" y="23" width="3" height="3" rx="1" fill="#000000"/>
+  <rect x="56" y="23" width="3" height="3" rx="1" fill="#000000"/>
+  <rect x="60" y="23" width="3" height="3" rx="1" fill="#000000"/>
+  <rect x="48" y="27" width="15" height="3" rx="1" fill="#000000"/>
+  
+  <!-- Texto Orçamentos -->
+  <text x="75" y="16" font-family="Arial, sans-serif" font-size="8" font-weight="600" fill="#FFD700">ORÇAMENTOS</text>
+  <text x="75" y="26" font-family="Arial, sans-serif" font-size="6" fill="#FFD700">SISTEMA</text>
+</svg>

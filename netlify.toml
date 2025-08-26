@@ -1,0 +1,244 @@
+# =====================================================
+# CONFIGURAÇÃO NETLIFY - FM ORÇAMENTOS
+# =====================================================
+
+[build]
+  # Diretório de publicação (onde estão os arquivos finais)
+  publish = "."
+  
+  # Comando de build (não necessário para site estático simples)
+  # command = "npm run build"
+  
+  # Diretório base do projeto
+  base = "."
+  
+  # Ignorar builds desnecessários
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF ."
+
+# =====================================================
+# CONFIGURAÇÕES DE AMBIENTE
+# =====================================================
+
+[build.environment]
+  # Versão do Node.js
+  NODE_VERSION = "18"
+  
+  # Timezone
+  TZ = "America/Sao_Paulo"
+  
+  # Configurações do npm
+  NPM_FLAGS = "--production=false"
+
+# =====================================================
+# HEADERS DE SEGURANÇA
+# =====================================================
+
+[[headers]]
+  # Aplicar a todas as páginas
+  for = "/*"
+  [headers.values]
+    # Segurança básica
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    
+    # Content Security Policy
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co;"
+    
+    # Cache control
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Headers específicos para arquivos estáticos
+[[headers]]
+  for = "*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    Content-Type = "text/css; charset=utf-8"
+
+[[headers]]
+  for = "*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    Content-Type = "application/javascript; charset=utf-8"
+
+[[headers]]
+  for = "*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Content-Type = "text/html; charset=utf-8"
+
+[[headers]]
+  for = "*.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Content-Type = "application/json; charset=utf-8"
+
+# =====================================================
+# REDIRECTS E REWRITES
+# =====================================================
+
+# Redirect para HTTPS
+[[redirects]]
+  from = "http://fm-orcamentos.netlify.app/*"
+  to = "https://fm-orcamentos.netlify.app/:splat"
+  status = 301
+  force = true
+
+# SPA fallback - todas as rotas vão para index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# =====================================================
+# CONFIGURAÇÕES DE DEPLOY
+# =====================================================
+
+[context.production]
+  # Configurações para produção
+  [context.production.environment]
+    NODE_ENV = "production"
+    SUPABASE_URL = "https://your-project.supabase.co"
+    # Não colocar chaves secretas aqui!
+
+[context.deploy-preview]
+  # Configurações para preview de deploy
+  [context.deploy-preview.environment]
+    NODE_ENV = "development"
+    SUPABASE_URL = "https://your-project.supabase.co"
+
+[context.branch-deploy]
+  # Configurações para deploys de branch
+  [context.branch-deploy.environment]
+    NODE_ENV = "development"
+
+# =====================================================
+# CONFIGURAÇÕES DE FORMULÁRIOS
+# =====================================================
+
+# Se implementar formulários de contato
+# [build.processing]
+#   skip_processing = false
+# [build.processing.css]
+#   bundle = true
+#   minify = true
+# [build.processing.js]
+#   bundle = true
+#   minify = true
+# [build.processing.html]
+#   pretty_urls = true
+
+# =====================================================
+# PLUGINS DO NETLIFY
+# =====================================================
+
+# Plugin para otimização de imagens
+# [[plugins]]
+#   package = "@netlify/plugin-nextjs"
+
+# Plugin para lighthouse CI
+# [[plugins]]
+#   package = "netlify-plugin-lighthouse"
+
+# =====================================================
+# CONFIGURAÇÕES DE EDGE FUNCTIONS (OPCIONAL)
+# =====================================================
+
+# [edge_functions]
+#   directory = "netlify/edge-functions"
+
+# =====================================================
+# CONFIGURAÇÕES DE SPLIT TESTING (OPCIONAL)
+# =====================================================
+
+# [[split_tests]]
+#   path = "/"
+#   branches = [
+#     { branch = "main", percentage = 100 },
+#     { branch = "feature-branch", percentage = 0 }
+#   ]
+
+# =====================================================
+# CONFIGURAÇÕES DE NOTIFICAÇÕES
+# =====================================================
+
+# [notifications]
+#   [notifications.email]
+#     addresses = ["admin@fmorcamentos.com"]
+#     events = ["deploy-failed", "deploy-succeeded"]
+
+# =====================================================
+# CONFIGURAÇÕES AVANÇADAS
+# =====================================================
+
+# Configurações de timeout
+[build.processing]
+  skip_processing = false
+
+# Configurações de compressão
+[build.processing.css]
+  bundle = true
+  minify = true
+
+[build.processing.js]
+  bundle = false  # Manter false para evitar problemas
+  minify = true
+
+[build.processing.html]
+  pretty_urls = true
+
+# =====================================================
+# VARIÁVEIS DE AMBIENTE (PÚBLICAS)
+# =====================================================
+
+# IMPORTANTE: Apenas variáveis públicas aqui!
+# Variáveis secretas devem ser configuradas no dashboard do Netlify
+
+# Exemplo de variáveis públicas:
+# [context.production.environment]
+#   REACT_APP_API_URL = "https://api.fmorcamentos.com"
+#   REACT_APP_VERSION = "1.0.0"
+
+# =====================================================
+# COMENTÁRIOS E INSTRUÇÕES
+# =====================================================
+
+# Para configurar variáveis de ambiente secretas:
+# 1. Vá no dashboard do Netlify
+# 2. Site settings > Environment variables
+# 3. Adicione as variáveis do .env
+
+# Para configurar domínio customizado:
+# 1. Site settings > Domain management
+# 2. Add custom domain
+# 3. Configure DNS records
+
+# Para habilitar HTTPS:
+# 1. Domain settings > HTTPS
+# 2. Verify DNS configuration
+# 3. Provision certificate
+
+# Para configurar webhooks:
+# 1. Site settings > Build & deploy
+# 2. Build hooks
+# 3. Add build hook
+
+# =====================================================
+# TROUBLESHOOTING
+# =====================================================
+
+# Problemas comuns:
+# 1. Build falha: Verifique logs no dashboard
+# 2. 404 em rotas: Verifique redirects
+# 3. CSP errors: Ajuste Content-Security-Policy
+# 4. Cache issues: Force deploy ou clear cache
+
+# Para debug:
+# 1. Habilite deploy logs
+# 2. Use Netlify CLI: netlify dev
+# 3. Teste localmente: netlify build
+
+# =====================================================
+# FIM DA CONFIGURAÇÃO
+# =====================================================

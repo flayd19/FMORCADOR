@@ -1,0 +1,283 @@
+# =====================================================
+# HEADERS DE SEGURANÇA - FM ORÇAMENTOS
+# =====================================================
+
+# =====================================================
+# HEADERS GLOBAIS
+# =====================================================
+
+/*
+  # Segurança básica
+  X-Frame-Options: DENY
+  X-XSS-Protection: 1; mode=block
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  
+  # Política de Segurança de Conteúdo (CSP)
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self';
+  
+  # Política de Permissões
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=(), speaker=(), vibrate=(), fullscreen=(self)
+  
+  # Segurança de Transporte HTTP Strict
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  
+  # Cache Control padrão
+  Cache-Control: public, max-age=0, must-revalidate
+  
+  # Headers customizados
+  X-Powered-By: FM Orçamentos v1.0
+  X-Application: FM-Orcamentos
+  X-Version: 1.0.0
+
+# =====================================================
+# HEADERS ESPECÍFICOS POR TIPO DE ARQUIVO
+# =====================================================
+
+# HTML - Sem cache para atualizações imediatas
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Type: text/html; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+# CSS - Cache longo com validação
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: text/css; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+# JavaScript - Cache longo com validação
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: application/javascript; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+# Imagens - Cache muito longo
+/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: image/jpeg
+
+/*.jpeg
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: image/jpeg
+
+/*.png
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: image/png
+
+/*.svg
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: image/svg+xml
+
+/*.gif
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: image/gif
+
+/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: image/webp
+
+# Fontes - Cache longo
+/*.woff
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: font/woff
+  Access-Control-Allow-Origin: *
+
+/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: font/woff2
+  Access-Control-Allow-Origin: *
+
+/*.ttf
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: font/ttf
+  Access-Control-Allow-Origin: *
+
+/*.eot
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: application/vnd.ms-fontobject
+  Access-Control-Allow-Origin: *
+
+# JSON - Sem cache
+/*.json
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Type: application/json; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+# Manifesto PWA
+/manifest.json
+  Cache-Control: public, max-age=86400
+  Content-Type: application/manifest+json; charset=utf-8
+
+# Service Worker
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Type: application/javascript; charset=utf-8
+
+# =====================================================
+# HEADERS PARA APIs E ENDPOINTS
+# =====================================================
+
+# API endpoints (se implementados)
+/api/*
+  Access-Control-Allow-Origin: https://fm-orcamentos.netlify.app
+  Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS
+  Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With
+  Access-Control-Max-Age: 86400
+  Content-Type: application/json; charset=utf-8
+
+# =====================================================
+# HEADERS DE DESENVOLVIMENTO
+# =====================================================
+
+# Arquivos de desenvolvimento (apenas em dev)
+/*.map
+  Cache-Control: no-cache, no-store, must-revalidate
+  X-Robots-Tag: noindex, nofollow
+
+# Logs e debug
+/*.log
+  Cache-Control: no-cache, no-store, must-revalidate
+  X-Robots-Tag: noindex, nofollow
+
+# =====================================================
+# HEADERS PARA SEO E SOCIAL
+# =====================================================
+
+# Página principal com meta tags especiais
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: index, follow
+  X-UA-Compatible: IE=edge
+
+# =====================================================
+# HEADERS PARA ARQUIVOS ESPECIAIS
+# =====================================================
+
+# Favicon
+/favicon.ico
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: image/x-icon
+
+# Robots.txt
+/robots.txt
+  Cache-Control: public, max-age=86400
+  Content-Type: text/plain; charset=utf-8
+
+# Sitemap
+/sitemap.xml
+  Cache-Control: public, max-age=86400
+  Content-Type: application/xml; charset=utf-8
+
+# =====================================================
+# HEADERS PARA DOWNLOADS
+# =====================================================
+
+# PDFs
+/*.pdf
+  Cache-Control: public, max-age=86400
+  Content-Type: application/pdf
+  Content-Disposition: inline
+
+# Excel
+/*.xlsx
+  Cache-Control: public, max-age=86400
+  Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  Content-Disposition: attachment
+
+/*.xls
+  Cache-Control: public, max-age=86400
+  Content-Type: application/vnd.ms-excel
+  Content-Disposition: attachment
+
+# =====================================================
+# HEADERS DE COMPRESSÃO
+# =====================================================
+
+# Arquivos que devem ser comprimidos
+/*.html
+  Content-Encoding: gzip
+  Vary: Accept-Encoding
+
+/*.css
+  Content-Encoding: gzip
+  Vary: Accept-Encoding
+
+/*.js
+  Content-Encoding: gzip
+  Vary: Accept-Encoding
+
+/*.json
+  Content-Encoding: gzip
+  Vary: Accept-Encoding
+
+# =====================================================
+# HEADERS PARA CORS (Cross-Origin Resource Sharing)
+# =====================================================
+
+# Permitir acesso de domínios específicos
+/assets/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET
+  Access-Control-Max-Age: 86400
+
+# =====================================================
+# HEADERS PARA PERFORMANCE
+# =====================================================
+
+# Preload de recursos críticos
+/index.html
+  Link: </styles.css>; rel=preload; as=style
+  Link: </script.js>; rel=preload; as=script
+  Link: </logo.svg>; rel=preload; as=image
+
+# =====================================================
+# HEADERS PARA MONITORAMENTO
+# =====================================================
+
+# Headers para analytics e monitoramento
+/*
+  X-Response-Time: 0
+  X-Served-By: Netlify
+  X-Cache-Status: MISS
+
+# =====================================================
+# HEADERS PARA ACESSIBILIDADE
+# =====================================================
+
+# Headers para melhor acessibilidade
+/*
+  X-UA-Compatible: IE=edge
+  X-DNS-Prefetch-Control: on
+
+# =====================================================
+# COMENTÁRIOS E INSTRUÇÕES
+# =====================================================
+
+# FORMATO DOS HEADERS:
+# /path
+#   Header-Name: Header-Value
+#   Another-Header: Another-Value
+
+# HEADERS IMPORTANTES:
+# - Content-Security-Policy: Previne XSS
+# - X-Frame-Options: Previne clickjacking
+# - Strict-Transport-Security: Força HTTPS
+# - X-Content-Type-Options: Previne MIME sniffing
+# - Referrer-Policy: Controla informações de referrer
+
+# CACHE STRATEGIES:
+# - max-age=0: Sempre revalidar
+# - max-age=86400: Cache por 1 dia
+# - max-age=31536000: Cache por 1 ano
+# - immutable: Nunca muda (ideal para assets versionados)
+
+# TROUBLESHOOTING:
+# 1. Headers conflitantes: Netlify usa o mais específico
+# 2. CSP muito restritivo: Ajuste conforme necessário
+# 3. Cache issues: Use versioning nos assets
+# 4. CORS errors: Verifique Access-Control-Allow-Origin
+
+# =====================================================
+# FIM DOS HEADERS
+# =====================================================

@@ -1,0 +1,236 @@
+{
+  "name": "fm-orcamentos",
+  "version": "1.0.0",
+  "description": "Sistema de Orçamentos FM - Aplicação web para criação e gestão de orçamentos com cálculo de lucro",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "start": "npx http-server -p 8000 -c-1",
+    "dev": "npx http-server -p 8000 -c-1 -o",
+    "build": "npm run optimize",
+    "optimize": "npm run minify:css && npm run minify:js",
+    "minify:css": "npx cleancss -o styles.min.css styles.css",
+    "minify:js": "npx terser script.js -o script.min.js --compress --mangle",
+    "lint": "npx eslint script.js",
+    "lint:fix": "npx eslint script.js --fix",
+    "format": "npx prettier --write *.html *.css *.js *.md",
+    "validate": "npx html-validate index.html",
+    "test": "npm run validate && npm run lint",
+    "preview": "npm run build && npm run start",
+    "deploy": "netlify deploy --prod",
+    "deploy:preview": "netlify deploy",
+    "clean": "rm -f *.min.css *.min.js",
+    "backup": "tar -czf backup-$(date +%Y%m%d).tar.gz *.html *.css *.js *.json *.md supabase/",
+    "setup": "npm install && cp .env.example .env",
+    "check:deps": "npx npm-check-updates",
+    "update:deps": "npx npm-check-updates -u && npm install"
+  },
+  "keywords": [
+    "orçamentos",
+    "budgets",
+    "construction",
+    "materials",
+    "profit",
+    "calculator",
+    "web-app",
+    "supabase",
+    "netlify"
+  ],
+  "author": {
+    "name": "FM Orçamentos",
+    "email": "contato@fmorcamentos.com",
+    "url": "https://fm-orcamentos.netlify.app"
+  },
+  "license": "MIT",
+  "homepage": "https://fm-orcamentos.netlify.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seu-usuario/fm-orcamentos.git"
+  },
+  "bugs": {
+    "url": "https://github.com/seu-usuario/fm-orcamentos/issues"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0"
+  },
+  "devDependencies": {
+    "clean-css-cli": "^5.6.2",
+    "eslint": "^8.56.0",
+    "html-validate": "^8.7.4",
+    "http-server": "^14.1.1",
+    "netlify-cli": "^17.10.1",
+    "npm-check-updates": "^16.14.12",
+    "prettier": "^3.1.1",
+    "terser": "^5.26.0"
+  },
+  "optionalDependencies": {
+    "lighthouse": "^11.4.0",
+    "puppeteer": "^21.6.1"
+  },
+  "config": {
+    "port": 8000,
+    "host": "localhost"
+  },
+  "netlify": {
+    "build": {
+      "publish": ".",
+      "command": "npm run build"
+    },
+    "redirects": [
+      {
+        "from": "/*",
+        "to": "/index.html",
+        "status": 200
+      }
+    ]
+  },
+  "prettier": {
+    "semi": true,
+    "singleQuote": true,
+    "tabWidth": 2,
+    "trailingComma": "es5",
+    "printWidth": 80,
+    "bracketSpacing": true,
+    "arrowParens": "avoid"
+  },
+  "eslintConfig": {
+    "env": {
+      "browser": true,
+      "es2021": true
+    },
+    "extends": [
+      "eslint:recommended"
+    ],
+    "parserOptions": {
+      "ecmaVersion": "latest",
+      "sourceType": "module"
+    },
+    "rules": {
+      "no-unused-vars": "warn",
+      "no-console": "off",
+      "prefer-const": "error",
+      "no-var": "error"
+    },
+    "globals": {
+      "supabase": "readonly"
+    }
+  },
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/seu-usuario"
+  },
+  "files": [
+    "index.html",
+    "script.js",
+    "styles.css",
+    "logo.svg",
+    "logo.aços.fm.jpeg",
+    "supabase/",
+    "netlify.toml",
+    "_redirects",
+    "README.md"
+  ],
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "private": false,
+  "workspaces": [],
+  "peerDependencies": {},
+  "bundleDependencies": [],
+  "contributors": [
+    {
+      "name": "Desenvolvedor Principal",
+      "email": "dev@fmorcamentos.com",
+      "url": "https://github.com/seu-usuario"
+    }
+  ],
+  "maintainers": [
+    {
+      "name": "FM Orçamentos Team",
+      "email": "team@fmorcamentos.com"
+    }
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "standard": {
+    "ignore": [
+      "dist/",
+      "build/",
+      "node_modules/"
+    ]
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "npm run lint && npm run test",
+      "pre-push": "npm run build"
+    }
+  },
+  "lint-staged": {
+    "*.{js,html,css,md}": [
+      "prettier --write",
+      "git add"
+    ],
+    "*.js": [
+      "eslint --fix",
+      "git add"
+    ]
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
+  },
+  "release": {
+    "branches": [
+      "main",
+      "master"
+    ],
+    "plugins": [
+      "@semantic-release/commit-analyzer",
+      "@semantic-release/release-notes-generator",
+      "@semantic-release/changelog",
+      "@semantic-release/npm",
+      "@semantic-release/github"
+    ]
+  },
+  "nyc": {
+    "reporter": [
+      "text",
+      "html",
+      "lcov"
+    ],
+    "exclude": [
+      "tests/**/*",
+      "node_modules/**/*"
+    ]
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "collectCoverageFrom": [
+      "script.js",
+      "supabase/config.js"
+    ]
+  }
+}

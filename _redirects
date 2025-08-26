@@ -1,0 +1,138 @@
+# =====================================================
+# REDIRECTS - FM ORÇAMENTOS NETLIFY
+# =====================================================
+
+# =====================================================
+# REDIRECTS DE SEGURANÇA
+# =====================================================
+
+# Forçar HTTPS
+http://fm-orcamentos.netlify.app/* https://fm-orcamentos.netlify.app/:splat 301!
+http://www.fm-orcamentos.netlify.app/* https://fm-orcamentos.netlify.app/:splat 301!
+
+# Redirect de www para não-www (se aplicável)
+# https://www.seudominio.com/* https://seudominio.com/:splat 301!
+
+# =====================================================
+# API PROXY (OPCIONAL)
+# =====================================================
+
+# Proxy para API do Supabase (se necessário)
+# /api/* https://your-project.supabase.co/rest/v1/:splat 200
+# /auth/* https://your-project.supabase.co/auth/v1/:splat 200
+# /storage/* https://your-project.supabase.co/storage/v1/:splat 200
+
+# =====================================================
+# REDIRECTS DE FUNCIONALIDADE
+# =====================================================
+
+# Redirect de páginas antigas (se houver)
+# /old-page /new-page 301
+# /orcamento /budget 301
+# /tabelas /tables 301
+
+# =====================================================
+# REDIRECTS DE CONVENIÊNCIA
+# =====================================================
+
+# Shortcuts úteis
+# /admin /index.html#admin 302
+# /login /index.html#login 302
+# /dashboard /index.html#dashboard 302
+
+# =====================================================
+# TRATAMENTO DE ERROS
+# =====================================================
+
+# Página 404 customizada (opcional)
+# /404 /index.html 404
+
+# =====================================================
+# SPA FALLBACK - DEVE SER A ÚLTIMA REGRA
+# =====================================================
+
+# Todas as rotas que não correspondem a arquivos físicos
+# devem retornar o index.html para o roteamento SPA
+/*    /index.html   200
+
+# =====================================================
+# COMENTÁRIOS E INSTRUÇÕES
+# =====================================================
+
+# FORMATO DOS REDIRECTS:
+# from_path    to_path    status_code
+
+# STATUS CODES COMUNS:
+# 200 - Rewrite (mantém URL original)
+# 301 - Redirect permanente
+# 302 - Redirect temporário
+# 404 - Não encontrado
+
+# WILDCARDS:
+# * - Corresponde a qualquer coisa
+# :splat - Captura o wildcard
+# :param - Parâmetro nomeado
+
+# EXEMPLOS:
+# /old-blog/*  /blog/:splat  301
+# /api/v1/*    /api/v2/:splat  302
+# /user/:id    /profile/:id   200
+
+# CONDIÇÕES (OPCIONAL):
+# /path  /new-path  302  Country=US
+# /path  /new-path  302  Language=en
+# /path  /new-path  302  Role=admin
+
+# HEADERS CUSTOMIZADOS:
+# /api/*  /external-api/:splat  200  X-Custom-Header: value
+
+# =====================================================
+# TROUBLESHOOTING
+# =====================================================
+
+# Problemas comuns:
+# 1. Ordem importa - regras mais específicas primeiro
+# 2. SPA fallback deve ser a última regra
+# 3. Use 200 para rewrites, 301/302 para redirects
+# 4. Teste no Netlify playground
+
+# Para testar:
+# 1. Deploy no Netlify
+# 2. Teste URLs manualmente
+# 3. Use ferramentas de dev do browser
+# 4. Verifique logs do Netlify
+
+# =====================================================
+# REGRAS ESPECÍFICAS DO PROJETO
+# =====================================================
+
+# Se implementar autenticação:
+# /admin/*  /login  302  Role=!admin
+# /dashboard/*  /login  302  Role=!user
+
+# Se implementar API própria:
+# /api/materials  /.netlify/functions/materials  200
+# /api/budgets    /.netlify/functions/budgets    200
+
+# Se implementar diferentes versões:
+# /v1/*  /legacy/:splat  200
+# /v2/*  /:splat         200
+
+# =====================================================
+# PERFORMANCE E CACHE
+# =====================================================
+
+# Redirects para CDN (se aplicável):
+# /assets/*  https://cdn.seudominio.com/assets/:splat  302
+# /images/*  https://images.seudominio.com/:splat      302
+
+# =====================================================
+# MANUTENÇÃO
+# =====================================================
+
+# Página de manutenção (descomente quando necessário):
+# /*  /maintenance.html  503
+
+# =====================================================
+# FIM DOS REDIRECTS
+# =====================================================
